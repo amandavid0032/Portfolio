@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { FaDribbble, FaTwitter, FaInstagram, FaYoutube, FaGithub, FaLinkedin } from 'react-icons/fa';
 import ContactForm from './ContactForm';
 
@@ -7,6 +8,7 @@ import ProfileCard from './ProfileCard';
 
 
 const Home = () => {
+    const navigate = useNavigate();
     React.useEffect(() => {
         document.title = "Aman Kondal | Software Developer";
     }, []);
@@ -44,9 +46,9 @@ const Home = () => {
                             </p>
 
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-8 pt-8 border-t border-white/10 w-full max-w-2xl">
-                                <Stat label="YEARS OF EXPERIENCE" value="+1" />
-                                <Stat label="PROJECTS COMPLETED" value="+8" />
-                                <Stat label="STACKS MASTERED" value="+12" />
+                                <Stat label="YEARS OF EXPERIENCE" value="+1" onClick={() => navigate('/experience')} />
+                                <Stat label="PROJECTS COMPLETED" value="+8" onClick={() => navigate('/projects')} />
+                                <Stat label="STACKS MASTERED" value="+12" onClick={() => navigate('/tools')} />
                             </div>
                         </motion.div>
                     </section>
@@ -111,10 +113,13 @@ const Home = () => {
     );
 };
 
-const Stat = ({ label, value }) => (
-    <div>
-        <h3 className="text-3xl lg:text-4xl font-bold text-white mb-2">{value}</h3>
-        <p className="text-xs font-semibold tracking-widest text-zinc-500">{label}</p>
+const Stat = ({ label, value, onClick }) => (
+    <div
+        onClick={onClick}
+        className="cursor-pointer group hover:scale-105 transition-transform duration-300"
+    >
+        <h3 className="text-3xl lg:text-4xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{value}</h3>
+        <p className="text-xs font-semibold tracking-widest text-zinc-500 group-hover:text-zinc-300 transition-colors">{label}</p>
     </div>
 );
 
