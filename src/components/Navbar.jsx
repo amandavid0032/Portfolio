@@ -9,7 +9,7 @@ const Navbar = () => {
         { icon: FaFolder, path: '/projects', label: 'Projects' },
         { icon: FaBriefcase, path: '/experience', label: 'Experience' },
         { icon: FaTools, path: '/tools', label: 'Tools' },
-        { icon: FaPen, path: '/blog', label: 'Blog' },
+        // { icon: FaPen, path: '/blog', label: 'Blog' },
     ];
 
     return (

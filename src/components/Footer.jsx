@@ -7,7 +7,7 @@ const Footer = () => {
         <footer className="py-20 lg:py-32 container mx-auto px-4">
             <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-stretch">
                 {/* Left: Footer Profile Card */}
-
+                <FooterProfileCard />
 
                 {/* Right: Text + Form */}
                 <div className="flex-1 flex flex-col justify-center">
@@ -17,7 +17,6 @@ const Footer = () => {
                             <span className="text-zinc-700">TOGETHER</span>
                         </h2>
                     </div>
-                    <ContactForm />
                 </div>
             </div>
         </footer>

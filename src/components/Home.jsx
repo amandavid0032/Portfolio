@@ -2,56 +2,15 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaDribbble, FaTwitter, FaInstagram, FaYoutube, FaGithub, FaLinkedin } from 'react-icons/fa';
 import ContactForm from './ContactForm';
-const ProfileCard = () => {
-    return (
-        <div className="lg:sticky lg:top-24 lg:w-[400px] h-fit z-10 flex flex-col gap-4 mb-20 lg:mb-0">
-            {/* Profile Image & Tagline */}
-            <div className="flex-1 bg-zinc-900/50 backdrop-blur-sm border border-white/10 rounded-2xl p-8 flex flex-col justify-between items-center text-center">
-                <div className="flex flex-col items-center">
-                    <div className="w-24 h-24 rounded-full overflow-hidden mb-6 bg-zinc-800 border-2 border-white/10">
-                        <img
-                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1374&auto=format&fit=crop"
-                            alt="Aman Kondal"
-                            className="w-full h-full object-cover opacity-90"
-                        />
-                    </div>
-                    <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">Aman Kondal</h1>
-                    <p className="text-zinc-400 text-lg leading-relaxed">
-                        Software Developer specializing in backend APIs and dynamic web interfaces.
-                    </p>
-                </div>
 
-                <div className="flex gap-4 mt-8 lg:mt-0 justify-center">
-                    <SocialIcon Icon={FaGithub} link="https://github.com" />
-                    <SocialIcon Icon={FaLinkedin} link="https://linkedin.com" />
-                    <SocialIcon Icon={FaTwitter} link="#" />
-                    <SocialIcon Icon={FaYoutube} link="#" />
-                </div>
-            </div>
-
-            {/* Contact / Mail Card */}
-            {/* Contact / Mail Card */}
-            <div className="bg-white text-black rounded-2xl p-8 cursor-pointer group transition-transform hover:-translate-y-1 duration-300 text-center">
-                <div className="flex justify-center items-center">
-                    <span className="text-xl font-bold tracking-tight">Let's Work Together</span>
-                </div>
-                <div className='flex flex-col mt-2 items-center'>
-                    <a href="mailto:amandavid9956@gmail.com" className="text-black/60 font-medium hover:text-black transition-colors">amandavid9956@gmail.com</a>
-                    <a href="tel:9914765766" className="text-black/60 font-medium hover:text-black transition-colors">+91 9914765766</a>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-const SocialIcon = ({ Icon, link }) => (
-    <a href={link} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300">
-        <Icon />
-    </a>
-)
+import ProfileCard from './ProfileCard';
 
 
 const Home = () => {
+    React.useEffect(() => {
+        document.title = "Aman Kondal | Software Developer";
+    }, []);
+
     return (
         <div className="relative min-h-screen container mx-auto px-4 pt-24 pb-20 max-w-6xl">
             <div className="flex flex-col lg:flex-row gap-12 justify-center">
@@ -100,7 +59,7 @@ const Home = () => {
                                 role="Software Developer"
                                 company="Plaxonic Technologies"
                                 date="Aug 2024 - Present"
-                                description="Developing RESTful APIs with Laravel/CodeIgniter, enhancing frontend with AJAX/jQuery, and optimizing performance."
+                                description="Developing RESTful APIs with Laravel/CodeIgniter, enhancing frontend with AJAX/jQuery, and optimizing performance. Expanded role to include full-stack development with React, Node.js, and MongoDB, along with DevOps responsibilities."
                             />
                             <ExperienceCard
                                 role="Software Developer Intern"
@@ -118,10 +77,11 @@ const Home = () => {
                             <div>
                                 <h3 className="text-white font-bold mb-4">Backend & Frameworks</h3>
                                 <div className="flex flex-wrap gap-2">
+                                    <SkillTag name="DevOps" />
+                                    <SkillTag name="Node.js" />
                                     <SkillTag name="PHP" />
                                     <SkillTag name="Laravel" />
                                     <SkillTag name="CodeIgniter" />
-                                    <SkillTag name="Node.js" />
                                     <SkillTag name="Express.js" />
                                     <SkillTag name="Slim" />
                                 </div>
@@ -129,6 +89,7 @@ const Home = () => {
                             <div>
                                 <h3 className="text-white font-bold mb-4">Frontend & Database</h3>
                                 <div className="flex flex-wrap gap-2">
+                                    <SkillTag name="React" />
                                     <SkillTag name="JavaScript" />
                                     <SkillTag name="jQuery" />
                                     <SkillTag name="AJAX" />
@@ -140,25 +101,8 @@ const Home = () => {
                         </div>
                     </section>
 
-                    {/* Education Section */}
-                    <section id="education">
-                        <SectionLabel>EDUCATION</SectionLabel>
-                        <div className="space-y-4 mt-8">
-                            <ExperienceCard
-                                role="B.Tech in CSE"
-                                company="Punjabi University"
-                                date="2021 - 2024"
-                                description=""
-                            />
-                            <ExperienceCard
-                                role="Diploma in CSE"
-                                company="Thapar Polytechnic"
-                                date="2018 - 2021"
-                                description=""
-                            />
-                        </div>
-                    </section>
 
+                    <ContactForm />
                 </div>
             </div>
         </div>
@@ -189,9 +133,17 @@ const ExperienceCard = ({ role, company, date, description }) => (
             <span className="text-zinc-500 text-sm font-mono whitespace-nowrap bg-white/5 px-3 py-1 rounded-full w-fit">{date}</span>
         </div>
         {description && (
-            <p className="text-zinc-400 text-sm leading-relaxed mt-4 max-w-2xl">
-                {description}
-            </p>
+            <div className="text-zinc-400 text-sm leading-relaxed mt-4 max-w-2xl">
+                {Array.isArray(description) ? (
+                    <ul className="list-disc list-outside ml-4 space-y-1">
+                        {description.map((item, index) => (
+                            <li key={index}>{item}</li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p>{description}</p>
+                )}
+            </div>
         )}
     </div>
 );
@@ -202,6 +154,6 @@ const SkillTag = ({ name }) => (
     </span>
 );
 
-<ContactForm />
+
 
 export default Home;

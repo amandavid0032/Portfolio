@@ -4,6 +4,8 @@ import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Projects from './components/Projects';
 import Footer from './components/Footer';
+import Experience from './components/Experience';
+import Tools from './components/Tools';
 
 // Simple placeholder components for unused routes
 const Placeholder = ({ title }) => (
@@ -24,17 +26,17 @@ function AppContent() {
                 <Routes location={location} key={location.pathname}>
                     <Route path="/" element={<Home />} />
                     <Route path="/projects" element={<Projects />} />
-                    <Route path="/experience" element={<Placeholder title="Experience" />} />
-                    <Route path="/tools" element={<Placeholder title="Tools" />} />
+                    <Route path="/experience" element={<Experience />} />
+                    <Route path="/tools" element={<Tools />} />
                     <Route path="/blog" element={<Placeholder title="Blog" />} />
                 </Routes>
             </main>
 
-            {/* Footer / Contact Section matching the design 
-            Only show on bottom of pages or keep global? 
+            {/* Footer / Contact Section matching the design
+            Only show on bottom of pages or keep global?
             Design has it at bottom of scroll. Kept global for now but wrapped for spacing.
         */}
-            <Footer />
+            {/* <Footer /> */}
             <style jsx>{`
             .stroke-text {
                 -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
