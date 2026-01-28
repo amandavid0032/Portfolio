@@ -78,6 +78,7 @@ const Home = () => {
                                 <h3 className="text-white font-bold mb-4">Backend & Frameworks</h3>
                                 <div className="flex flex-wrap gap-2">
                                     <SkillTag name="DevOps" />
+                                    <SkillTag name="Kubernetes" />
                                     <SkillTag name="Node.js" />
                                     <SkillTag name="PHP" />
                                     <SkillTag name="Laravel" />
@@ -96,6 +97,7 @@ const Home = () => {
                                     <SkillTag name="Twig" />
                                     <SkillTag name="MySQL" />
                                     <SkillTag name="MongoDB" />
+                                    <SkillTag name="GraphQL" />
                                 </div>
                             </div>
                         </div>

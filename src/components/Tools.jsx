@@ -61,7 +61,7 @@ const Tools = () => {
         {
             title: "Databases & Storage",
             icon: FaDatabase,
-            tools: ["MySQL", "MongoDB", "PostgreSQL", "Graphql"]
+            tools: ["MySQL", "MongoDB", "PostgreSQL", { name: "GraphQL", status: "learning" }]
         },
         {
             title: "DevOps & Tools",
@@ -70,10 +70,9 @@ const Tools = () => {
                 { name: "Git & GitHub", status: "done" },
                 { name: "Docker", status: "done" },
                 { name: "Linux", status: "done" },
+                { name: "Kubernetes", status: "done" },
                 { name: "GitLab CI/CD", status: "learning" },
                 { name: "GitHub Actions", status: "learning" },
-                { name: "Kubernetes", status: "learning" },
-
             ]
         }
     ];
